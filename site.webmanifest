@@ -1,0 +1,16 @@
+{
+  "name": "Akıllı Atölye — Canlı Simülasyon & YZ Laboratuvarı",
+  "short_name": "Akıllı Atölye",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafd",
+  "theme_color": "#2563eb",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/assets/logo.jpg",
+      "sizes": "256x256",
+      "type": "image/jpeg"
+    }
+  ]
+}
