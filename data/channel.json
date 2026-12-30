@@ -1,0 +1,89 @@
+{
+  "syncedAt": "2026-12-30T13:17:27.156Z",
+  "channel": {
+    "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
+    "title": "Akıllı Atölye",
+    "handle": "@akilliatolyetr",
+    "url": "https://www.youtube.com/@akilliatolyetr",
+    "subscribers": 3,
+    "totalViews": 189,
+    "publicVideoCount": 4
+  },
+  "playlists": [
+    {
+      "id": "PLOtqcDtFzXsc",
+      "title": "30 Günde 30 Yapay Zeka Kısayolu (Ücretsiz YZ İpuçları)",
+      "description": "Her gün 19:00'da sadece 40 saniyede öğrenebileceğin ücretsiz yapay zeka, Excel formülü, ATS uyumlu CV hazırlama, 2 dakikada sunum yapma, İngilizce PDF Türkçe sesli özet ve profesyonel prompt mühendisliği kısayolları. 30 günün sonunda yapay zekayı profesyonel gibi kullan — Akıllı Atölye.",
+      "url": "https://www.youtube.com/playlist?list=PLOtqcDtFzXsc",
+      "itemCount": 5
+    },
+    {
+      "id": "PLaI74N2vW39g",
+      "title": "Ücretsiz Yapay Zeka ve Excel İpuçları (Hızlı Shorts)",
+      "description": "1 dakikadan kısa sürede hemen uygulayabileceğin ücretsiz yapay zeka hileleri: 2 saatlik dersi 30 saniyede özetleme, fotoğraf ve ekran görüntüsünü Excel tablosuna çevirme, kod bilmeden 1 dakikada kendi Pomodoro ve görev uygulamanı yapma — Akıllı Atölye Shorts arşivi.",
+      "url": "https://www.youtube.com/playlist?list=PLaI74N2vW39g",
+      "itemCount": 3
+    },
+    {
+      "id": "PLSfHZYGCUfYE",
+      "title": "Ücretsiz Yapay Zeka Araçları ve Pratik Rehberler (Türkçe)",
+      "description": "Kod bilmeden günlük işlerde saatler kazandıran en iyi ücretsiz yapay zeka araçları ve adım adım Türkçe uygulama rehberleri. Google NotebookLM, Gemini, ChatGPT, PDF sözleşme analizi, fotoğraftan Excel tablosu çıkarma ve tek promptla kendi mini uygulamanı yapma sistemlerinin tamamı Akıllı Atölye rehber serisinde.",
+      "url": "https://www.youtube.com/playlist?list=PLSfHZYGCUfYE",
+      "itemCount": 1
+    }
+  ],
+  "videos": [
+    {
+      "id": "FQ8opyw9iDE",
+      "title": "Kod Bilmeden 1 Dakikada Kendi Uygulamanı Yap! (Ücretsiz) #shorts",
+      "description": "Kod bilmeden tek cümlelik Türkçe prompt ile kendi internetsiz HTML Pomodoro ve günlük görev takip uygulamanı 1 dakikada ücretsiz oluştur!",
+      "url": "https://www.youtube.com/shorts/FQ8opyw9iDE",
+      "thumbnail": "https://i.ytimg.com/vi/FQ8opyw9iDE/maxresdefault.jpg",
+      "publishedAt": "2026-12-29T19:08:56Z",
+      "duration": "0:38",
+      "durationSec": 38,
+      "isShort": true,
+      "views": 56,
+      "likes": 0
+    },
+    {
+      "id": "KbfdoEeDZrs",
+      "title": "Fotoğraftan 15 Saniyede Excel Tablosu Çıkarma (Ücretsiz) #shorts",
+      "description": "Kağıttaki fatura, fiş veya ekran görüntüsündeki tabloyu elle yazmaya son! Görseli ücretsiz yapay zekaya yükle, 15 saniyede temiz CSV Excel tablosu ve KDV formülü çık",
+      "url": "https://www.youtube.com/shorts/KbfdoEeDZrs",
+      "thumbnail": "https://i.ytimg.com/vi/KbfdoEeDZrs/maxresdefault.jpg",
+      "publishedAt": "2026-12-29T19:08:20Z",
+      "duration": "0:36",
+      "durationSec": 36,
+      "isShort": true,
+      "views": 57,
+      "likes": 0
+    },
+    {
+      "id": "QWW7tcRtdOY",
+      "title": "2 Saatlik Dersi 30 Saniyede Özetle (Ücretsiz NotebookLM) #shorts",
+      "description": "2 saatlik ders videosunu veya uzun toplantı kaydını ücretsiz Google NotebookLM ile 30 saniyede kaynaklı aksiyon planına ve 5 test sorusuna çevir!",
+      "url": "https://www.youtube.com/shorts/QWW7tcRtdOY",
+      "thumbnail": "https://i.ytimg.com/vi/QWW7tcRtdOY/maxresdefault.jpg",
+      "publishedAt": "2026-12-29T19:08:10Z",
+      "duration": "0:40",
+      "durationSec": 40,
+      "isShort": true,
+      "views": 103,
+      "likes": 0
+    },
+    {
+      "id": "qGhhwpAKe6U",
+      "title": "5 Ücretsiz Yapay Zeka Aracı: Günde 2 Saat Kazandıran İş Akışları",
+      "description": "Ücretsiz yapay zeka araçları nasıl kullanılır? Kod bilmeden her gün en az 2 saat kazandıran 5 gerçek yapay zeka iş akışını çalışan örnekleri ve kopyala-yapıştır Türk",
+      "url": "https://www.youtube.com/watch?v=qGhhwpAKe6U",
+      "thumbnail": "https://i.ytimg.com/vi/qGhhwpAKe6U/maxresdefault.jpg",
+      "publishedAt": "2026-12-29T19:04:58Z",
+      "duration": "4:20",
+      "durationSec": 260,
+      "isShort": false,
+      "views": 4,
+      "likes": 0
+    }
+  ]
+}

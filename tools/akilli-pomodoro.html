@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akıllı Atölye — Odak &amp; Görev Takip Aracı</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #111c30;
+    --border: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --gold: #fbbf24;
+    --green: #34d399;
+    --danger: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at top right, #162442 0%, var(--bg) 55%);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .app {
+    width: 100%;
+    max-width: 820px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 720px) { .app { grid-template-columns: 1fr; } }
+  .card {
+    background: rgba(17, 28, 48, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  }
+  .brand {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+  }
+  .brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.4px; }
+  .brand h1 span { color: var(--cyan); }
+  .badge {
+    background: rgba(34, 211, 238, 0.14);
+    color: var(--cyan);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  h2 { margin: 0 0 16px; font-size: 16px; color: var(--muted); font-weight: 600; }
+  .modes { display: flex; gap: 8px; margin-bottom: 20px; }
+  .mode-btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: #0d1627;
+    color: var(--muted);
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .mode-btn.active {
+    background: rgba(34, 211, 238, 0.16);
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .timer {
+    font-size: 64px;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    margin: 14px 0 22px;
+    color: var(--gold);
+  }
+  .controls { display: flex; gap: 10px; }
+  .btn {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--cyan), #0ea5e9); color: #06121f; }
+  .btn-secondary { background: #1e293b; color: var(--text); }
+  .stats {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .stats strong { color: var(--green); font-size: 15px; }
+  .task-form { display: flex; gap: 8px; margin-bottom: 16px; }
+  .task-form input {
+    flex: 1;
+    background: #0d1627;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+  }
+  .task-form input:focus { border-color: var(--cyan); }
+  .task-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; }
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #0d1627;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .task-item.done span { text-decoration: line-through; color: var(--muted); }
+  .task-item span { flex: 1; font-size: 14px; }
+  .del-btn {
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <div class="card brand">
+      <h1><span>✦</span> AKILLI ATÖLYE — Odak &amp; Görev Takibi</h1>
+      <div class="badge">Tek HTML • İnternetsiz • Yerel Kayıt</div>
+    </div>
+
+    <div class="card">
+      <h2>Pomodoro Zamanlayıcı</h2>
+      <div class="modes">
+        <button class="mode-btn active" data-min="25">Odak (25 dk)</button>
+        <button class="mode-btn" data-min="5">Kısa Mola (5 dk)</button>
+        <button class="mode-btn" data-min="15">Uzun Mola (15 dk)</button>
+      </div>
+      <div class="timer" id="timerDisplay">25:00</div>
+      <div class="controls">
+        <button class="btn btn-primary" id="startBtn">Başlat</button>
+        <button class="btn btn-secondary" id="resetBtn">Sıfırla</button>
+      </div>
+      <div class="stats">
+        <span>Bugün tamamlanan seans:</span>
+        <strong id="sessionCount">0</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Günlük Görevler</h2>
+      <form class="task-form" id="taskForm">
+        <input type="text" id="taskInput" placeholder="Yeni görev ekle (ör. 1. bölüm ses kaydı)..." required>
+        <button class="btn btn-primary" style="flex:0 0 auto; padding: 11px 16px;" type="submit">Ekle</button>
+      </form>
+      <ul class="task-list" id="taskList"></ul>
+    </div>
+  </div>
+
+<script>
+  const STORAGE_KEY = "akilli_atolye_odak_v1";
+  let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+    sessions: 0,
+    tasks: [
+      { id: 1, text: "1. Bölüm ekran ve ses kaydını al", done: false },
+      { id: 2, text: "3 Shorts kesitini çıkar", done: false },
+      { id: 3, text: "YouTube API ile videoyu yükle", done: false }
+    ]
+  };
+
+  let duration = 25 * 60;
+  let remaining = duration;
+  let intervalId = null;
+
+  const timerDisplay = document.getElementById("timerDisplay");
+  const startBtn = document.getElementById("startBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const sessionCount = document.getElementById("sessionCount");
+  const taskForm = document.getElementById("taskForm");
+  const taskInput = document.getElementById("taskInput");
+  const taskList = document.getElementById("taskList");
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function renderTimer() {
+    const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const s = String(remaining % 60).padStart(2, "0");
+    timerDisplay.textContent = `${m}:${s}`;
+    sessionCount.textContent = state.sessions;
+  }
+
+  function renderTasks() {
+    taskList.innerHTML = "";
+    state.tasks.forEach((t) => {
+      const li = document.createElement("li");
+      li.className = "task-item" + (t.done ? " done" : "");
+      li.innerHTML = `
+        <input type="checkbox" ${t.done ? "checked" : ""}>
+        <span></span>
+        <button class="del-btn" title="Sil">×</button>
+      `;
+      li.querySelector("span").textContent = t.text;
+      li.querySelector("input").addEventListener("change", () => {
+        t.done = !t.done;
+        save();
+        renderTasks();
+      });
+      li.querySelector(".del-btn").addEventListener("click", () => {
+        state.tasks = state.tasks.filter((x) => x.id !== t.id);
+        save();
+        renderTasks();
+      });
+      taskList.appendChild(li);
+    });
+  }
+
+  document.querySelectorAll(".mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      clearInterval(intervalId);
+      intervalId = null;
+      startBtn.textContent = "Başlat";
+      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      duration = Number(btn.dataset.min) * 60;
+      remaining = duration;
+      renderTimer();
+    });
+  });
+
+  startBtn.addEventListener("click", () => {
+    if (intervalId) {
+      clearInterval(intervalId);
+      intervalId = null;
+      startBtn.textContent = "Devam Et";
+      return;
+    }
+    startBtn.textContent = "Duraklat";
+    intervalId = setInterval(() => {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(intervalId);
+        intervalId = null;
+        startBtn.textContent = "Başlat";
+        if (duration === 25 * 60) {
+          state.sessions++;
+          save();
+        }
+        remaining = duration;
+        alert("Süre tamamlandı! Harika iş çıkardın.");
+      }
+      renderTimer();
+    }, 1000);
+  });
+
+  resetBtn.addEventListener("click", () => {
+    clearInterval(intervalId);
+    intervalId = null;
+    remaining = duration;
+    startBtn.textContent = "Başlat";
+    renderTimer();
+  });
+
+  taskForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = taskInput.value.trim();
+    if (!text) return;
+    state.tasks.unshift({ id: Date.now(), text, done: false });
+    taskInput.value = "";
+    save();
+    renderTasks();
+  });
+
+  renderTimer();
+  renderTasks();
+</script>
+</body>
+</html>
