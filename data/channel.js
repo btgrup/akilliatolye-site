@@ -1,5 +1,5 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2026-12-30T19:37:47.938Z",
+  "syncedAt": "2026-12-30T19:38:09.412Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -15,7 +15,7 @@ window.__AKILLI_CHANNEL__ = {
       "title": "YZ Test Laboratuvarı (Gerçek Yapay Zeka Testleri)",
       "description": "Sosyal medyada viral olan abartılı yapay zeka iddialarını gerçek veriler, canlı ekran testleri ve dürüst puanlama ile incelediğimiz seri — Akıllı Atölye.",
       "url": "https://www.youtube.com/playlist?list=PLYaOhiwqRdoc",
-      "itemCount": 1
+      "itemCount": 2
     },
     {
       "id": "PLOtqcDtFzXsc",
@@ -50,7 +50,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:37",
       "durationSec": 37,
       "isShort": true,
-      "views": 359,
+      "views": 362,
       "likes": 2
     },
     {
@@ -89,7 +89,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:40",
       "durationSec": 40,
       "isShort": true,
-      "views": 107,
+      "views": 110,
       "likes": 0
     },
     {
