@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-30T19:40:46.540Z",
+  "syncedAt": "2026-12-30T19:44:26.426Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -7,9 +7,16 @@
     "url": "https://www.youtube.com/@akilliatolyetr",
     "subscribers": 7,
     "totalViews": 222,
-    "publicVideoCount": 5
+    "publicVideoCount": 6
   },
   "playlists": [
+    {
+      "id": "PLSonX5p4iz6c",
+      "title": "Dijital Simülasyon Odası (Canlı 2D Deneyler)",
+      "description": "Yüzlerce sanal ajanla ekonomi, fiyatlama psikolojisi, iş modelleri ve günlük hayat senaryolarını canlı 2D simülasyonlarla test ettiğimiz deney serisi — Akıllı Atölye.",
+      "url": "https://www.youtube.com/playlist?list=PLSonX5p4iz6c",
+      "itemCount": 0
+    },
     {
       "id": "PLG7XsFPQEIIE",
       "title": "Görünmez Algoritmalar (Canlı Simülasyon & Röntgen)",
@@ -48,6 +55,19 @@
   ],
   "videos": [
     {
+      "id": "yjoNYswUGWQ",
+      "title": "5 Viral Yapay Zeka İddiasını Test Ettim: 3'ü Abartı Çıktı!",
+      "description": "Sosyal medyada viral olan yapay zeka iddiaları gerçek mi? \"30 saniyede e-ticaret sitesi kur\", \"10 dakikada Amazon'da e-kitap sat\" ve \"ilk ayda 50.000 TL otomatik You",
+      "url": "https://www.youtube.com/watch?v=yjoNYswUGWQ",
+      "thumbnail": "https://i.ytimg.com/vi/yjoNYswUGWQ/maxresdefault.jpg",
+      "publishedAt": "2026-12-30T19:43:31Z",
+      "duration": "4:32",
+      "durationSec": 272,
+      "isShort": false,
+      "views": 0,
+      "likes": 0
+    },
+    {
       "id": "KvAw_5iJTa0",
       "title": "2 Dakikada Ücretsiz Yapay Zeka ile Sunum Hazırlama (Gün 1) #shorts",
       "description": "Ücretsiz yapay zeka ile 2 dakikada profesyonel sunum nasıl hazırlanır? Saatlerce PowerPoint slaytı tasarlamak yerine tek promptla konu başlıkları ve şık slayt tasarı",
@@ -57,7 +77,7 @@
       "duration": "0:37",
       "durationSec": 37,
       "isShort": true,
-      "views": 362,
+      "views": 364,
       "likes": 2
     },
     {
