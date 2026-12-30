@@ -1,5 +1,5 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2026-12-30T19:38:09.412Z",
+  "syncedAt": "2026-12-30T19:40:24.003Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -10,6 +10,13 @@ window.__AKILLI_CHANNEL__ = {
     "publicVideoCount": 5
   },
   "playlists": [
+    {
+      "id": "PLG7XsFPQEIIE",
+      "title": "Görünmez Algoritmalar (Canlı Simülasyon & Röntgen)",
+      "description": "Uçak bileti fiyatları, kredi notu, sosyal medya akışları ve günlük hayatımızı yöneten görünmez algoritmaları canlı simülasyonlar ve gerçek verilerle açığa çıkaran belgesel serisi — Akıllı Atölye.",
+      "url": "https://www.youtube.com/playlist?list=PLG7XsFPQEIIE",
+      "itemCount": 1
+    },
     {
       "id": "PLYaOhiwqRdoc",
       "title": "YZ Test Laboratuvarı (Gerçek Yapay Zeka Testleri)",
@@ -89,7 +96,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:40",
       "durationSec": 40,
       "isShort": true,
-      "views": 110,
+      "views": 107,
       "likes": 0
     },
     {
