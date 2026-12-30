@@ -1,15 +1,22 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2026-12-30T13:17:27.156Z",
+  "syncedAt": "2026-12-30T19:37:47.938Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
     "handle": "@akilliatolyetr",
     "url": "https://www.youtube.com/@akilliatolyetr",
-    "subscribers": 3,
-    "totalViews": 189,
-    "publicVideoCount": 4
+    "subscribers": 7,
+    "totalViews": 222,
+    "publicVideoCount": 5
   },
   "playlists": [
+    {
+      "id": "PLYaOhiwqRdoc",
+      "title": "YZ Test Laboratuvarı (Gerçek Yapay Zeka Testleri)",
+      "description": "Sosyal medyada viral olan abartılı yapay zeka iddialarını gerçek veriler, canlı ekran testleri ve dürüst puanlama ile incelediğimiz seri — Akıllı Atölye.",
+      "url": "https://www.youtube.com/playlist?list=PLYaOhiwqRdoc",
+      "itemCount": 1
+    },
     {
       "id": "PLOtqcDtFzXsc",
       "title": "30 Günde 30 Yapay Zeka Kısayolu (Ücretsiz YZ İpuçları)",
@@ -34,6 +41,19 @@ window.__AKILLI_CHANNEL__ = {
   ],
   "videos": [
     {
+      "id": "KvAw_5iJTa0",
+      "title": "2 Dakikada Ücretsiz Yapay Zeka ile Sunum Hazırlama (Gün 1) #shorts",
+      "description": "Ücretsiz yapay zeka ile 2 dakikada profesyonel sunum nasıl hazırlanır? Saatlerce PowerPoint slaytı tasarlamak yerine tek promptla konu başlıkları ve şık slayt tasarı",
+      "url": "https://www.youtube.com/shorts/KvAw_5iJTa0",
+      "thumbnail": "https://i.ytimg.com/vi/KvAw_5iJTa0/maxresdefault.jpg",
+      "publishedAt": "2026-12-30T16:00:27Z",
+      "duration": "0:37",
+      "durationSec": 37,
+      "isShort": true,
+      "views": 359,
+      "likes": 2
+    },
+    {
       "id": "FQ8opyw9iDE",
       "title": "Kod Bilmeden 1 Dakikada Kendi Uygulamanı Yap! (Ücretsiz) #shorts",
       "description": "Kod bilmeden tek cümlelik Türkçe prompt ile kendi internetsiz HTML Pomodoro ve günlük görev takip uygulamanı 1 dakikada ücretsiz oluştur!",
@@ -43,7 +63,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:38",
       "durationSec": 38,
       "isShort": true,
-      "views": 56,
+      "views": 52,
       "likes": 0
     },
     {
@@ -56,7 +76,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:36",
       "durationSec": 36,
       "isShort": true,
-      "views": 57,
+      "views": 58,
       "likes": 0
     },
     {
@@ -69,7 +89,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:40",
       "durationSec": 40,
       "isShort": true,
-      "views": 103,
+      "views": 107,
       "likes": 0
     },
     {
@@ -82,7 +102,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "4:20",
       "durationSec": 260,
       "isShort": false,
-      "views": 4,
+      "views": 0,
       "likes": 0
     }
   ]
