@@ -215,8 +215,11 @@
 
         <div class="lab-shell">
           <div class="lab-tabs" role="tablist">
-            <button class="lab-tab active" data-tab="pane-cafe" role="tab">☕ 200 Ajanlı 2D Kafe Simülatörü</button>
-            <button class="lab-tab" data-tab="pane-flight" role="tab">✈ Uçak Bileti 2 Kişilik Kova Tuzağı</button>
+            <button class="lab-tab active" data-tab="pane-cafe" role="tab">☕ 2D Kafe Simülatörü</button>
+            <button class="lab-tab" data-tab="pane-flight" role="tab">✈ Uçak Bileti Tuzağı</button>
+            <button class="lab-tab" data-tab="pane-wealth" role="tab">📈 10 Yıl Servet Yarışı</button>
+            <button class="lab-tab" data-tab="pane-credit" role="tab">💳 Kredi Notu %30 Testi</button>
+            <button class="lab-tab" data-tab="pane-delivery" role="tab">🛵 Paket Servis Komisyonu</button>
           </div>
 
           <!-- PANE 1: LIVE 2D CAFE SIMULATOR -->
@@ -320,6 +323,145 @@
               </div>
             </div>
           </div>
+
+          <!-- PANE 3: 10-YEAR SALARY & COMPOUND WEALTH RACE -->
+          <div class="lab-pane" id="pane-wealth">
+            <div class="cafe-layout">
+              <div class="canvas-frame">
+                <canvas id="live-wealth-canvas" width="760" height="420"></canvas>
+                <div class="canvas-legend">
+                  <span><i style="background:#10b981;"></i> Sistem Kuran (Yatırım + Beceri)</span>
+                  <span><i style="background:#f59e0b;"></i> Sadece Nakit Tutan</span>
+                  <span><i style="background:#e11d48;"></i> Taksitçi (%0 Birikim)</span>
+                </div>
+              </div>
+              <div class="ctrl-panel">
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Başlangıç Reel Maaş</span><span class="mono-val" id="wl-sal-val">50.000 TL</span></div>
+                  <input type="range" id="wl-sal" min="25000" max="150000" step="5000" value="50000" aria-label="Başlangıç maaşı">
+                </div>
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Aylık Otomatik Birikim</span><span class="mono-val" id="wl-save-val">%20</span></div>
+                  <input type="range" id="wl-save" min="10" max="40" step="5" value="20" aria-label="Aylık birikim oranı">
+                </div>
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Yıllık Beceri Gelir Artışı</span><span class="mono-val" id="wl-skill-val">+%6 / yıl</span></div>
+                  <input type="range" id="wl-skill" min="0" max="12" step="1" value="6" aria-label="Yıllık beceri artışı">
+                </div>
+                <div class="kpi-grid">
+                  <div class="kpi-mini"><small>Sadece Nakit (10 Yıl)</small><strong id="wl-cash" style="color:var(--amber);">+950.000₺</strong></div>
+                  <div class="kpi-mini"><small>Taksitçi (10 Yıl)</small><strong id="wl-debt" style="color:var(--rose);">-430.000₺</strong></div>
+                </div>
+                <div class="profit-hero">
+                  <div>
+                    <div style="font-size:0.76rem;font-weight:800;color:#065f46;text-transform:uppercase;">Sistem Kuran (10 Yıl Reel)</div>
+                    <div style="font-size:0.78rem;color:#047857;" id="wl-ratio">Nakit birikime göre 2.8x fark!</div>
+                  </div>
+                  <strong id="wl-sys">+2.650.000 TL</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 4: CREDIT SCORE %30 RISK SIMULATOR -->
+          <div class="lab-pane" id="pane-credit">
+            <div class="flight-grid">
+              <div class="ctrl-panel">
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Toplam Kredi Kartı Limiti</span><span class="mono-val" id="cr-lim-val">100.000 TL</span></div>
+                  <input type="range" id="cr-lim" min="20000" max="500000" step="10000" value="100000">
+                </div>
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Ekstredeki Toplam Borç</span><span class="mono-val" id="cr-debt-val">25.000 TL (%25)</span></div>
+                  <input type="range" id="cr-debt" min="0" max="100" step="5" value="25">
+                </div>
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Son 30 Günde Banka Başvurusu</span><span class="mono-val" id="cr-inq-val">0 Başvuru</span></div>
+                  <input type="range" id="cr-inq" min="0" max="6" step="1" value="0">
+                </div>
+                <label class="toggle-row">
+                  <span>⚠ Son 6 Ayda Asgari Ödeme / Gecikme Var</span>
+                  <input type="checkbox" id="cr-late">
+                </label>
+              </div>
+              <div style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div class="flight-compare">
+                  <div class="fc-box fc-good" id="cr-box">
+                    <span class="badge b-green" id="cr-badge" style="align-self:flex-start;">✓ İYİ / ÇOK İYİ BÖLGE</span>
+                    <div style="font-weight:700;color:var(--ink-2);font-size:0.95rem;" id="cr-advice">
+                      Limit doluluğun %30'un altında! Düzenli tam ödeme ile kredi notun yüksek güven sinyali üretiyor.
+                    </div>
+                    <div class="fc-amount" id="cr-score" style="color:var(--emerald);">1.680 / 1.900</div>
+                  </div>
+                  <div class="fc-box">
+                    <span class="badge b-blue" style="align-self:flex-start;">📊 ALGORİTMA AĞIRLIKLARI</span>
+                    <div style="font-weight:700;color:var(--ink-2);font-size:0.9rem;line-height:1.6;">
+                      • %45 Ödeme Alışkanlığı<br>
+                      • %32 Borç / Limit Oranı (%30 Kuralı)<br>
+                      • %18 Kredi Kullanım Geçmişi<br>
+                      • %5 Yeni Başvuru Sıklığı
+                    </div>
+                  </div>
+                </div>
+                <div class="savings-callout">
+                  <div>
+                    <div style="font-size:0.82rem;opacity:0.9;font-weight:700;text-transform:uppercase;">Tahmini Risk Durumu (Eğitim Simülasyonu)</div>
+                    <div style="font-size:0.92rem;" id="cr-tip">Ekstre kesilmeden doluluğu %30 altına çekmek puanı hızla toparlar.</div>
+                  </div>
+                  <strong id="cr-delta">+0 PUAN</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 5: DELIVERY COMMISSION SIMULATOR -->
+          <div class="lab-pane" id="pane-delivery">
+            <div class="flight-grid">
+              <div class="ctrl-panel">
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Ortalama Sipariş Tutarı</span><span class="mono-val" id="dl-price-val">350 TL</span></div>
+                  <input type="range" id="dl-price" min="150" max="750" step="10" value="350">
+                </div>
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Platform Komisyonu + Reklam</span><span class="mono-val" id="dl-comm-val">%35</span></div>
+                  <input type="range" id="dl-comm" min="15" max="45" step="1" value="35">
+                </div>
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Hammadde Maliyet Oranı</span><span class="mono-val" id="dl-food-val">%38</span></div>
+                  <input type="range" id="dl-food" min="25" max="55" step="1" value="38">
+                </div>
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Paket + Ambalaj Gideri</span><span class="mono-val" id="dl-pack-val">28 TL</span></div>
+                  <input type="range" id="dl-pack" min="10" max="60" step="2" value="28">
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div class="flight-compare">
+                  <div class="fc-box fc-bad">
+                    <span class="badge b-rose" style="align-self:flex-start;">🛵 PLATFORM SİPARİŞİ (100 ADET)</span>
+                    <div style="font-weight:700;color:var(--ink-2);font-size:0.93rem;" id="dl-plat-note">
+                      Komisyon, reklam kesintisi ve ambalaj sonrası işletmeye kalan net nakit:
+                    </div>
+                    <div class="fc-amount" id="dl-plat-profit" style="color:var(--rose);">+6.650 TL</div>
+                  </div>
+                  <div class="fc-box fc-good">
+                    <span class="badge b-green" style="align-self:flex-start;">🏪 GEL-AL / KENDİ SİPARİŞİN (100 ADET)</span>
+                    <div style="font-weight:700;color:var(--ink-2);font-size:0.93rem;">
+                      Komisyon sıfır! Sadece hammadde ve temel ambalaj sonrası işletmeye kalan:
+                    </div>
+                    <div class="fc-amount" id="dl-own-profit" style="color:var(--emerald);">+18.900 TL</div>
+                  </div>
+                </div>
+                <div class="savings-callout">
+                  <div>
+                    <div style="font-size:0.82rem;opacity:0.9;font-weight:700;text-transform:uppercase;">100 Siparişte Platform Komisyon Maliyeti</div>
+                    <div style="font-size:0.92rem;">İlk siparişte platformla müşteri kazan, paket içi QR kuponla direkt kanala taşı!</div>
+                  </div>
+                  <strong id="dl-diff">12.250 TL FARK!</strong>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -369,7 +511,43 @@
               <span class="badge b-rose" style="align-self:flex-start;">YZ TEST LABORATUVARI</span>
               <h3>5 Viral Yapay Zeka İddiasını Test Ettim: 3'ü Abartı Çıktı!</h3>
               <p>Sosyal medyadaki "30 saniyede e-ticaret", "10 dakikada Amazon e-kitap" gibi abartılı vaatlerin dürüst karnesi.</p>
-              <a class="vc-link" href="https://www.youtube.com/playlist?list=PLSfHZYGCUfYE" target="_blank" rel="noopener">Rehber Listesini Aç →</a>
+              <a class="vc-link" href="https://www.youtube.com/watch?v=yjoNYswUGWQ" target="_blank" rel="noopener">YouTube'da İzle →</a>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="vc-thumb">
+              <img src="assets/thumb_ep06.jpg" alt="Dijital Simülasyon Odası #02: Aynı Maaşla 3 Yaşam Stratejisi" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="vc-body">
+              <span class="badge b-green" style="align-self:flex-start;">DİJİTAL SİMÜLASYON ODASI #02</span>
+              <h3>Aynı Maaşla 3 Yaşam Stratejisi: 10 Yıl Sonunda Kim Zengin Oldu?</h3>
+              <p>120 aylık reel servet yarışı: Taksitçi, sadece nakit tutan ve otomatik yatırım + beceri kaldıracı kuran 3 profilin 2.8x farkı.</p>
+              <a class="vc-link" href="#laboratuvar">Canlı Simülasyonu Dene →</a>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="vc-thumb">
+              <img src="assets/thumb_ep07.jpg" alt="Görünmez Algoritmalar #02: Kredi Notu Algoritması Nasıl Çalışır?" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="vc-body">
+              <span class="badge b-blue" style="align-self:flex-start;">GÖRÜNMEZ ALGORİTMALAR #02</span>
+              <h3>Kredi Notu Algoritması Nasıl Çalışır? 225 Puan Silen 3 Tuzak!</h3>
+              <p>Gecikme yokken puanı düşüren %30 limit doluluk kuralı, çoklu banka başvurusu cezası ve puan yükseltmenin 4 altın kuralı.</p>
+              <a class="vc-link" href="#laboratuvar">Kredi Riskini Hesapla →</a>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div class="vc-thumb">
+              <img src="assets/thumb_ep08.jpg" alt="YZ Test Laboratuvarı #02: Ücretsiz vs Ücretli Yapay Zeka" width="1280" height="720" loading="lazy">
+            </div>
+            <div class="vc-body">
+              <span class="badge b-amber" style="align-self:flex-start;">YZ TEST LABORATUVARI #02</span>
+              <h3>Ücretsiz vs Ücretli Yapay Zeka: Ayda 800 TL Vermeye Değer mi?</h3>
+              <p>5 zorlu testte NotebookLM + Ollama ücretsiz seti vs aylık 800 TL Pro paketler: Kimler yılda 9.600 TL tasarruf edebilir?</p>
+              <a class="vc-link" href="https://www.youtube.com/@akilliatolyetr" target="_blank" rel="noopener">Kanalda İzle →</a>
             </div>
           </article>
         </div>
@@ -405,11 +583,11 @@
         </div>
 
         <div class="filter-bar" role="group" aria-label="Prompt Kategorileri">
-          <button class="filter-btn active" data-cat="all">Tümü (6)</button>
+          <button class="filter-btn active" data-cat="all">Tümü (12)</button>
           <button class="filter-btn" data-cat="notebooklm">NotebookLM &amp; Ders</button>
           <button class="filter-btn" data-cat="excel">Excel &amp; Veri</button>
           <button class="filter-btn" data-cat="kariyer">Kariyer &amp; İş</button>
-          <button class="filter-btn" data-cat="otomasyon">Otomasyon</button>
+          <button class="filter-btn" data-cat="otomasyon">Otomasyon &amp; Kod</button>
         </div>
 
         <div class="vault-grid">
@@ -466,6 +644,63 @@
             <div class="prompt-pre">Tek bir HTML dosyasında çalışan, internetsiz olarak verileri tarayıcıda (localStorage) saklayan, açık ve modern tasarımlı, tamamen Türkçe bir günlük görev + Pomodoro takip aracı yaz. Kurulum gerektirmesin, dosyaya çift tıklayınca açılsın.</div>
             <button class="copy-btn" type="button">Kopyala</button>
           </article>
+
+          <article class="prompt-card" data-cat="otomasyon">
+            <div class="pc-top">
+              <h3 class="pc-title">YZ Kod Hatası Döngüsünü Kıran "Kök Neden" Komutu</h3>
+              <span class="badge b-rose">Yazılım Debug</span>
+            </div>
+            <div class="prompt-pre">Henüz yeni kod yazma! Önce aşağıdaki hata mesajının en olası 3 kök nedenini açıkla; hangisinin gerçek sebep olduğunu kanıtlamak için ekleyeceğimiz en küçük kontrol/log adımını söyle, sonra yalnızca bozuk satırı minimum değişiklikle düzelt.</div>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </article>
+
+          <article class="prompt-card" data-cat="kariyer">
+            <div class="pc-top">
+              <h3 class="pc-title">1 Saatlik Toplantıyı 10 Saniyede Aksiyon Tablosuna Çevir</h3>
+              <span class="badge b-blue">Toplantı</span>
+            </div>
+            <div class="prompt-pre">Aşağıdaki toplantı dökümünü 3 net bölümde özetle: 1) Alınan Kesin Kararlar (en fazla 5 madde), 2) Aksiyon Tablosu (Görev | Sorumlu | Son Tarih), 3) Karara Bağlanmayan Açık Sorular. Sonuna ekibe gönderilecek kısa bir özet mesaj ekle.</div>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </article>
+
+          <article class="prompt-card" data-cat="kariyer">
+            <div class="pc-top">
+              <h3 class="pc-title">Zor E-postalara 5 Saniyede 3 Farklı Tonda Yanıt</h3>
+              <span class="badge b-amber">İletişim</span>
+            </div>
+            <div class="prompt-pre">Gelen e-posta aşağıda. Vermek istediğim asıl mesaj: [MESAJIN]. Bana klişesiz ve doğal Türkçe ile 3 alternatif yanıt yaz: 1) Sıcak ve uzlaşmacı, 2) Nazik ama net profesyonel sınır çizen, 3) Mobilde okunacak en fazla 3 cümlelik kısa cevap.</div>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </article>
+
+          <article class="prompt-card" data-cat="otomasyon">
+            <div class="pc-top">
+              <h3 class="pc-title">Kendi Bilgisayarında İnternetsiz Yerel YZ (Ollama)</h3>
+              <span class="badge b-green">Gizlilik 0₺</span>
+            </div>
+            <div class="prompt-pre"># 1) ollama.com adresinden Ollama'yı ücretsiz indir ve kur.
+# 2) Windows PowerShell veya Terminal'i aç ve şu komutu çalıştır:
+ollama run llama3.2
+# Model indikten sonra Wi-Fi kapalıyken bile sınırsız ve %100 gizli sohbet et!</div>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </article>
+
+          <article class="prompt-card" data-cat="excel">
+            <div class="pc-top">
+              <h3 class="pc-title">Türkçe Tarif Et → Hatasız Excel Formülü &amp; Rapor Al</h3>
+              <span class="badge b-green">Excel</span>
+            </div>
+            <div class="prompt-pre">Türkçe Excel kullanıyorum (noktalı virgül ayraçlı). A sütununda tarih, B'de kategori, C'de tutar var. Bana: 1) Her kategorinin aylık toplamını alan ÇOKEĞERSAY/ÇOKEĞERETOPLA formülünü, 2) Ortalamanın üstündeki harcamaları koşullu biçimlendirmeyle işaretleme adımını ver.</div>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </article>
+
+          <article class="prompt-card" data-cat="notebooklm">
+            <div class="pc-top">
+              <h3 class="pc-title">Sınav / KPSS / Ders İçin Kendi Deneme Testini Üret</h3>
+              <span class="badge b-blue">Sınav Hazırlık</span>
+            </div>
+            <div class="prompt-pre">Yüklediğim ders notlarından çıkmış sınav zorluğunda 10 adet 5 şıklı çoktan seçmeli soru üret. Sorular sadece ezber değil yorum ve tuzak seçenek içersin. Cevap anahtarını ve her yanlış şıkkın neden yanlış olduğunu en sona gizli bölüm olarak ekle.</div>
+            <button class="copy-btn" type="button">Kopyala</button>
+          </article>
         </div>
 
         <div class="tool-banner">
@@ -493,17 +728,17 @@
           <div class="poll-options">
             <button class="poll-opt" data-opt="a" type="button">
               <div class="poll-fill"></div>
-              <span><strong>A)</strong> Aynı Maaşla 3 Yaşam Stratejisi (10 Yıl Yarışı)</span>
+              <span><strong>A)</strong> Ev Almak mı, Kirada Yatırım Yapmak mı? (15 Yıl)</span>
               <span class="badge b-blue poll-pct">Oy Ver</span>
             </button>
             <button class="poll-opt" data-opt="b" type="button">
               <div class="poll-fill"></div>
-              <span><strong>B)</strong> Kredi Notu &amp; Banka Limiti Algoritması Röntgeni</span>
+              <span><strong>B)</strong> Bilişim Tarihinin En Pahalı 3 Yazılım Hatası</span>
               <span class="badge b-blue poll-pct">Oy Ver</span>
             </button>
             <button class="poll-opt" data-opt="c" type="button">
               <div class="poll-fill"></div>
-              <span><strong>C)</strong> 100.000 TL Sermayeyle 3 Farklı Ek İş (365 Gün)</span>
+              <span><strong>C)</strong> YouTube &amp; Instagram İlk 3 Saniye Algoritması</span>
               <span class="badge b-blue poll-pct">Oy Ver</span>
             </button>
           </div>
@@ -558,7 +793,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 <strong>Akıllı Atölye</strong> (akilliatolye.com.tr) — Gerçek Testler, Canlı Simülasyonlar ve Ücretsiz YZ Araçları.</div>
+      <div>© 2027 <strong>Akıllı Atölye</strong> (akilliatolye.com.tr) — Gerçek Testler, Canlı Simülasyonlar ve Ücretsiz YZ Araçları.</div>
       <div class="footer-links">
         <a href="#laboratuvar">Simülasyonlar</a>
         <a href="#kutuphane">Promptlar</a>

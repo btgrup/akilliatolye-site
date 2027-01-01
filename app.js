@@ -306,9 +306,193 @@
   updateFlightCalc();
 
   // =========================================================================
+  // 3B. 10-YEAR SALARY & COMPOUND WEALTH RACE SIMULATOR (CANVAS)
+  // =========================================================================
+  const wlCanvas = document.getElementById("live-wealth-canvas");
+  const wlSal = document.getElementById("wl-sal");
+  const wlSave = document.getElementById("wl-save");
+  const wlSkill = document.getElementById("wl-skill");
+
+  function updateWealthSim() {
+    if (!wlCanvas || !wlSal) return;
+    const sal0 = Number(wlSal.value);
+    const savePct = Number(wlSave.value) / 100;
+    const skillPct = Number(wlSkill.value) / 100;
+
+    document.getElementById("wl-sal-val").textContent = sal0.toLocaleString("tr-TR") + " TL";
+    document.getElementById("wl-save-val").textContent = "%" + Math.round(savePct * 100);
+    document.getElementById("wl-skill-val").textContent = "+%" + Math.round(skillPct * 100) + " / yıl";
+
+    const mDebt = [0], mCash = [0], mSys = [0];
+    let b1 = 0, b2 = 0, b3 = 0, sal3 = sal0;
+    for (let m = 1; m <= 120; m++) {
+      b1 = b1 * 1.008 - sal0 * 0.044;
+      b2 = b2 * (1 - 0.0045) + sal0 * savePct;
+      if (m % 12 === 0) sal3 *= 1 + skillPct;
+      b3 = b3 * (1 + 0.09 / 12) + sal3 * savePct;
+      mDebt.push(b1); mCash.push(b2); mSys.push(b3);
+    }
+
+    const finDebt = Math.round(mDebt[120]);
+    const finCash = Math.round(mCash[120]);
+    const finSys = Math.round(mSys[120]);
+    const mult = finCash > 0 ? (finSys / finCash).toFixed(1) : "3.0";
+
+    document.getElementById("wl-debt").textContent = finDebt.toLocaleString("tr-TR") + "₺";
+    document.getElementById("wl-cash").textContent = "+" + finCash.toLocaleString("tr-TR") + "₺";
+    document.getElementById("wl-sys").textContent = "+" + finSys.toLocaleString("tr-TR") + " TL";
+    document.getElementById("wl-ratio").textContent = `Nakit birikime göre ${mult}x reel servet farkı!`;
+
+    const c = wlCanvas.getContext("2d");
+    const W = wlCanvas.width, H = wlCanvas.height;
+    c.clearRect(0, 0, W, H);
+    const padL = 72, padR = 30, padT = 30, padB = 40;
+    const cw = W - padL - padR, ch = H - padT - padB;
+    const minY = Math.min(-200000, finDebt * 1.15);
+    const maxY = Math.max(500000, finSys * 1.12);
+    const xOf = (m) => padL + (m / 120) * cw;
+    const yOf = (v) => padT + ch - ((v - minY) / (maxY - minY)) * ch;
+
+    // Grid & zero line
+    for (let i = 0; i <= 4; i++) {
+      const val = minY + (maxY - minY) * (i / 4);
+      const y = yOf(val);
+      c.strokeStyle = "#e2e8f0"; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(padL, y); c.lineTo(padL + cw, y); c.stroke();
+      c.fillStyle = "#64748b"; c.font = "700 11px 'JetBrains Mono', monospace";
+      c.fillText((val / 1000000).toFixed(1) + "M", 10, y + 4);
+    }
+    const y0 = yOf(0);
+    c.strokeStyle = "#94a3b8"; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(padL, y0); c.lineTo(padL + cw, y0); c.stroke();
+
+    for (let yr = 0; yr <= 10; yr += 2) {
+      c.fillStyle = "#475569"; c.font = "700 11px 'Plus Jakarta Sans', sans-serif";
+      c.fillText("Yıl " + yr, xOf(yr * 12) - 12, H - 14);
+    }
+
+    function drawLine(arr, col) {
+      c.strokeStyle = col; c.lineWidth = 4; c.lineCap = "round";
+      c.beginPath();
+      arr.forEach((v, i) => {
+        const x = xOf(i), y = yOf(v);
+        if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+      });
+      c.stroke();
+      c.fillStyle = col;
+      c.beginPath(); c.arc(xOf(120), yOf(arr[120]), 6.5, 0, Math.PI * 2); c.fill();
+    }
+    drawLine(mDebt, "#e11d48");
+    drawLine(mCash, "#f59e0b");
+    drawLine(mSys, "#10b981");
+  }
+  [wlSal, wlSave, wlSkill].forEach((el) => el?.addEventListener("input", updateWealthSim));
+  updateWealthSim();
+
+  // =========================================================================
+  // 3C. CREDIT SCORE %30 RISK SIMULATOR
+  // =========================================================================
+  const crLim = document.getElementById("cr-lim");
+  const crDebt = document.getElementById("cr-debt");
+  const crInq = document.getElementById("cr-inq");
+  const crLate = document.getElementById("cr-late");
+
+  function updateCreditSim() {
+    if (!crLim) return;
+    const lim = Number(crLim.value);
+    const pct = Number(crDebt.value);
+    const debtTl = Math.round(lim * (pct / 100));
+    const inq = Number(crInq.value);
+    const late = Boolean(crLate.checked);
+
+    document.getElementById("cr-lim-val").textContent = lim.toLocaleString("tr-TR") + " TL";
+    document.getElementById("cr-debt-val").textContent = `${debtTl.toLocaleString("tr-TR")} TL (%${pct})`;
+    document.getElementById("cr-inq-val").textContent = `${inq} Başvuru`;
+
+    let score = 1710;
+    if (pct > 30) score -= Math.round((pct - 30) * 2.1);
+    if (pct >= 80) score -= 35;
+    score -= inq * 18;
+    if (late) score -= 140;
+    score = Math.max(850, Math.min(1890, score));
+    const delta = score - 1710;
+
+    const elScore = document.getElementById("cr-score");
+    const elBadge = document.getElementById("cr-badge");
+    const elBox = document.getElementById("cr-box");
+    const elAdvice = document.getElementById("cr-advice");
+    const elDelta = document.getElementById("cr-delta");
+
+    elScore.textContent = `${score.toLocaleString("tr-TR")} / 1.900`;
+    elDelta.textContent = `${delta >= 0 ? "+" : ""}${delta} PUAN`;
+
+    if (score >= 1580) {
+      elScore.style.color = "var(--emerald)";
+      elBadge.className = "badge b-green";
+      elBadge.textContent = "✓ İYİ / ÇOK İYİ BÖLGE";
+      elBox.className = "fc-box fc-good";
+      elAdvice.textContent = "Harika! Limit doluluğun sağlıklı bölgede ve ödeme disiplinin güçlü güven sinyali üretiyor.";
+    } else if (score >= 1420) {
+      elScore.style.color = "var(--amber)";
+      elBadge.className = "badge b-amber";
+      elBadge.textContent = "⚠ ORTA / DİKKAT BÖLGESİ";
+      elBox.className = "fc-box";
+      elAdvice.textContent = "Ekstre doluluğunu %30'un altına indirip yeni başvurulara 45 gün ara verirsen puanın hızla toparlanır.";
+    } else {
+      elScore.style.color = "var(--rose)";
+      elBadge.className = "badge b-rose";
+      elBadge.textContent = "✕ YÜKSEK RİSK UYARISI";
+      elBox.className = "fc-box fc-bad";
+      elAdvice.textContent = "Yüksek limit doluluğu, çoklu başvuru veya gecikme puanını sert düşürmüş. Önce dönem borcunu tam kapatıp doluluğu düşür!";
+    }
+  }
+  [crLim, crDebt, crInq, crLate].forEach((el) => el?.addEventListener("input", updateCreditSim));
+  crLate?.addEventListener("change", updateCreditSim);
+  updateCreditSim();
+
+  // =========================================================================
+  // 3D. RESTAURANT DELIVERY COMMISSION CALCULATOR
+  // =========================================================================
+  const dlPrice = document.getElementById("dl-price");
+  const dlComm = document.getElementById("dl-comm");
+  const dlFood = document.getElementById("dl-food");
+  const dlPack = document.getElementById("dl-pack");
+
+  function updateDeliverySim() {
+    if (!dlPrice) return;
+    const price = Number(dlPrice.value);
+    const comm = Number(dlComm.value) / 100;
+    const food = Number(dlFood.value) / 100;
+    const pack = Number(dlPack.value);
+
+    document.getElementById("dl-price-val").textContent = `${price} TL`;
+    document.getElementById("dl-comm-val").textContent = `%${Math.round(comm * 100)}`;
+    document.getElementById("dl-food-val").textContent = `%${Math.round(food * 100)}`;
+    document.getElementById("dl-pack-val").textContent = `${pack} TL`;
+
+    const platPerOrder = Math.round(price * (1 - comm - food) - pack);
+    const ownPerOrder = Math.round(price * (1 - food) - pack);
+    const plat100 = platPerOrder * 100;
+    const own100 = ownPerOrder * 100;
+    const diff100 = own100 - plat100;
+
+    const elPlat = document.getElementById("dl-plat-profit");
+    elPlat.textContent = `${plat100 >= 0 ? "+" : ""}${plat100.toLocaleString("tr-TR")} TL`;
+    elPlat.style.color = plat100 > 0 ? "var(--amber)" : "var(--rose)";
+    document.getElementById("dl-own-profit").textContent = `+${own100.toLocaleString("tr-TR")} TL`;
+    document.getElementById("dl-diff").textContent = `${diff100.toLocaleString("tr-TR")} TL FARK!`;
+    document.getElementById("dl-plat-note").textContent =
+      platPerOrder <= 0
+        ? `DİKKAT! Her siparişte ${Math.abs(platPerOrder)} TL zarar ediliyor (kira/personel hariç)!`
+        : `Sipariş başı sadece +${platPerOrder} TL brüt kâr kalıyor (kira ve personel henüz düşülmedi!).`;
+  }
+  [dlPrice, dlComm, dlFood, dlPack].forEach((el) => el?.addEventListener("input", updateDeliverySim));
+  updateDeliverySim();
+
+  // =========================================================================
   // 4. PROMPT VAULT FILTER & ONE-CLICK COPY
   // =========================================================================
-  const filterBtns = document.querySelectorAll(".filter-btn");
+  const filterBtns = document.querySelectorAll("[data-cat]");
   const promptCards = document.querySelectorAll(".prompt-card");
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -348,7 +532,7 @@
   // =========================================================================
   // 5. COMMUNITY EXPERIMENT POLL (localStorage)
   // =========================================================================
-  const POLL_KEY = "akilli_atolye_poll_v1";
+  const POLL_KEY = "akilli_atolye_poll_v2";
   const baseVotes = { a: 48, b: 37, c: 29 };
   const pollBtns = document.querySelectorAll(".poll-opt");
 
