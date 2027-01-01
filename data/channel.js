@@ -1,13 +1,13 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2026-12-30T19:44:49.953Z",
+  "syncedAt": "2027-01-01T09:24:30.185Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
     "handle": "@akilliatolyetr",
     "url": "https://www.youtube.com/@akilliatolyetr",
     "subscribers": 7,
-    "totalViews": 222,
-    "publicVideoCount": 6
+    "totalViews": 842,
+    "publicVideoCount": 8
   },
   "playlists": [
     {
@@ -15,7 +15,7 @@ window.__AKILLI_CHANNEL__ = {
       "title": "Dijital Simülasyon Odası (Canlı 2D Deneyler)",
       "description": "Yüzlerce sanal ajanla ekonomi, fiyatlama psikolojisi, iş modelleri ve günlük hayat senaryolarını canlı 2D simülasyonlarla test ettiğimiz deney serisi — Akıllı Atölye.",
       "url": "https://www.youtube.com/playlist?list=PLSonX5p4iz6c",
-      "itemCount": 1
+      "itemCount": 3
     },
     {
       "id": "PLG7XsFPQEIIE",
@@ -55,6 +55,32 @@ window.__AKILLI_CHANNEL__ = {
   ],
   "videos": [
     {
+      "id": "7fP101jptZY",
+      "title": "Excel Formülü Ezberleme! Türkçe Yaz, Formülü Al (Gün 2) #shorts",
+      "description": "Yapay zeka ile Türkçe Excel formülü yazdırma! DÜŞEYARA, ÇOKEĞERSAY, EĞER formüllerini ezberlemek zorunda değilsin; tablonu Türkçe tarif et, hatasız formülü 3 saniyed",
+      "url": "https://www.youtube.com/shorts/7fP101jptZY",
+      "thumbnail": "https://i.ytimg.com/vi/7fP101jptZY/maxresdefault.jpg",
+      "publishedAt": "2026-12-31T16:00:22Z",
+      "duration": "0:42",
+      "durationSec": 42,
+      "isShort": true,
+      "views": 64,
+      "likes": 0
+    },
+    {
+      "id": "wjxhZuGCBZI",
+      "title": "Uçak Bileti Fiyatı Neden Artıyor? Algoritmayı Canlı Simüle Ettik!",
+      "description": "Uçak bileti fiyatları sayfayı yenileyince neden artıyor? Çerezler seni takip mi ediyor, yoksa havayollarının arkasında bambaşka bir fiyatlama algoritması mı çalışıyo",
+      "url": "https://www.youtube.com/watch?v=wjxhZuGCBZI",
+      "thumbnail": "https://i.ytimg.com/vi/wjxhZuGCBZI/maxresdefault.jpg",
+      "publishedAt": "2026-12-31T05:00:35Z",
+      "duration": "3:39",
+      "durationSec": 219,
+      "isShort": false,
+      "views": 0,
+      "likes": 0
+    },
+    {
       "id": "yjoNYswUGWQ",
       "title": "5 Viral Yapay Zeka İddiasını Test Ettim: 3'ü Abartı Çıktı!",
       "description": "Sosyal medyada viral olan yapay zeka iddiaları gerçek mi? \"30 saniyede e-ticaret sitesi kur\", \"10 dakikada Amazon'da e-kitap sat\" ve \"ilk ayda 50.000 TL otomatik You",
@@ -64,7 +90,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "4:32",
       "durationSec": 272,
       "isShort": false,
-      "views": 0,
+      "views": 3,
       "likes": 0
     },
     {
@@ -77,8 +103,8 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:37",
       "durationSec": 37,
       "isShort": true,
-      "views": 364,
-      "likes": 2
+      "views": 559,
+      "likes": 1
     },
     {
       "id": "FQ8opyw9iDE",
@@ -90,7 +116,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:38",
       "durationSec": 38,
       "isShort": true,
-      "views": 52,
+      "views": 55,
       "likes": 0
     },
     {
@@ -103,7 +129,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:36",
       "durationSec": 36,
       "isShort": true,
-      "views": 58,
+      "views": 59,
       "likes": 0
     },
     {
@@ -116,7 +142,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:40",
       "durationSec": 40,
       "isShort": true,
-      "views": 107,
+      "views": 115,
       "likes": 0
     },
     {
@@ -129,7 +155,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "4:20",
       "durationSec": 260,
       "isShort": false,
-      "views": 0,
+      "views": 2,
       "likes": 0
     }
   ]
