@@ -1,5 +1,5 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2027-01-01T09:24:30.185Z",
+  "syncedAt": "2027-01-01T09:25:01.713Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -15,7 +15,7 @@ window.__AKILLI_CHANNEL__ = {
       "title": "Dijital Simülasyon Odası (Canlı 2D Deneyler)",
       "description": "Yüzlerce sanal ajanla ekonomi, fiyatlama psikolojisi, iş modelleri ve günlük hayat senaryolarını canlı 2D simülasyonlarla test ettiğimiz deney serisi — Akıllı Atölye.",
       "url": "https://www.youtube.com/playlist?list=PLSonX5p4iz6c",
-      "itemCount": 3
+      "itemCount": 4
     },
     {
       "id": "PLG7XsFPQEIIE",
@@ -90,7 +90,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "4:32",
       "durationSec": 272,
       "isShort": false,
-      "views": 3,
+      "views": 4,
       "likes": 0
     },
     {
