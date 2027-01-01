@@ -1,5 +1,5 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2027-01-01T09:30:43.199Z",
+  "syncedAt": "2027-01-01T09:30:59.695Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -15,7 +15,7 @@ window.__AKILLI_CHANNEL__ = {
       "title": "30 Günde 30 YZ Kısayolu",
       "description": "Her gün 19:00'da 40 saniyede öğrenebileceğin ücretsiz yapay zeka, otomasyon ve verimlilik kısayolu — Akıllı Atölye.",
       "url": "https://www.youtube.com/playlist?list=PLX0WSaGeKSSE",
-      "itemCount": 3
+      "itemCount": 4
     },
     {
       "id": "PLSonX5p4iz6c",
