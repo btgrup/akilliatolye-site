@@ -285,7 +285,7 @@
     const resetBtn = document.getElementById("tr-reset-btn");
 
     const TN = 28;
-    const TL = 900;
+    const TL = 1120;
     let tPos = [];
     let tVel = [];
     let tCalm = [];
@@ -293,11 +293,11 @@
 
     function initTraffic() {
       const pct = Number(calmSlider.value);
-      calmOut.textContent = pct === 0 ? "%0 (Tamamı İnsan)" : `%${pct} Dengeleyici`;
+      calmOut.textContent = `%${pct}`;
       const calmCount = Math.round((pct / 100) * TN);
       const step = calmCount > 0 ? Math.max(1, Math.floor(TN / calmCount)) : 999;
       tPos = Array.from({ length: TN }, (_, i) => (i / TN) * TL);
-      tVel = Array.from({ length: TN }, () => 24.5);
+      tVel = Array.from({ length: TN }, () => 24.0);
       tCalm = Array.from({ length: TN }, (_, i) => calmCount > 0 && i % step === 0);
       brakeTimer = 0;
     }
@@ -305,8 +305,8 @@
     calmSlider.addEventListener("input", initTraffic);
     resetBtn.addEventListener("click", initTraffic);
     brakeBtn.addEventListener("click", () => {
-      brakeTimer = 1.9;
-      trNote.textContent = "⚠ 1 araç 2 saniye frene bastı! Şok dalgasının geriye doğru yayılışını izle — sonra %15 Dengeleyici ile tekrar dene!";
+      brakeTimer = 2.2;
+      trNote.textContent = "⚠ 1 araç 2 saniye frene bastı! Kırmızı şok dalgasının geriye doğru yayılışını izle — sonra %15 Otonom ile tekrar dene!";
     });
     initTraffic();
 
@@ -319,13 +319,13 @@
         let gap = tPos[lead] - tPos[i];
         if (gap < 0) gap += TL;
         gap = Math.max(7, gap - 10);
-        const safe = tCalm[i] ? 27 : 19;
-        const vOpt = 25.5 * (Math.tanh((gap - safe) / 10.5) + Math.tanh(safe / 10.5)) / (1 + Math.tanh(safe / 10.5));
+        const safe = tCalm[i] ? 28 : 17;
+        const vOpt = 26.5 * (Math.tanh((gap - safe) / 9.5) + Math.tanh(safe / 9.5)) / (1 + Math.tanh(safe / 9.5));
         let acc = tCalm[i]
-          ? 1.55 * (Math.min(21.5, vOpt) - tVel[i]) + 0.55 * (tVel[lead] - tVel[i])
-          : (vOpt < tVel[i] ? 2.75 : 1.05) * (vOpt - tVel[i]);
-        if (i === 0 && brakeTimer > 0) acc = -11.5;
-        nextV[i] = Math.max(1.2, Math.min(27, tVel[i] + acc * dt));
+          ? 1.65 * (Math.min(22.5, vOpt) - tVel[i]) + 0.65 * (tVel[lead] - tVel[i])
+          : (vOpt < tVel[i] ? 3.2 : 1.0) * (vOpt - tVel[i]);
+        if (i === 0 && brakeTimer > 0) acc = -13.5;
+        nextV[i] = Math.max(1.0, Math.min(27.5, tVel[i] + acc * dt));
       }
       for (let i = 0; i < TN; i++) {
         tVel[i] = nextV[i];
@@ -333,9 +333,9 @@
       }
 
       const avgKmh = Math.round((tVel.reduce((a, b) => a + b, 0) / TN) * 3.6);
-      const jamCnt = tVel.filter((v) => v * 3.6 < 34).length;
+      const jamCnt = tVel.filter((v) => v * 3.6 < 38).length;
       trSpeed.textContent = avgKmh + " km/s";
-      trSpeed.style.color = avgKmh < 55 ? "var(--rose)" : avgKmh < 74 ? "var(--amber)" : "var(--emerald)";
+      trSpeed.style.color = avgKmh < 58 ? "var(--rose)" : avgKmh < 74 ? "var(--amber)" : "var(--emerald)";
       trJammed.textContent = `${jamCnt} / ${TN}`;
 
       const W = trCanvas.width, H = trCanvas.height;
@@ -350,22 +350,26 @@
 
       tctx.fillStyle = "#ffffff";
       tctx.beginPath(); tctx.arc(cx, cy, 94, 0, Math.PI * 2); tctx.fill();
-      tctx.strokeStyle = jamCnt >= 5 ? "#fda4af" : "#bfdbfe"; tctx.lineWidth = 2.5; tctx.stroke();
+      tctx.strokeStyle = jamCnt >= 4 ? "#fda4af" : "#bfdbfe"; tctx.lineWidth = 2.5; tctx.stroke();
       tctx.textAlign = "center";
-      tctx.fillStyle = avgKmh < 55 ? "#e11d48" : "#059669";
+      tctx.fillStyle = avgKmh < 58 ? "#e11d48" : avgKmh < 74 ? "#d97706" : "#059669";
       tctx.font = "800 34px 'JetBrains Mono', monospace";
       tctx.fillText(avgKmh + " km/s", cx, cy + 6);
       tctx.fillStyle = "#64748b";
       tctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
-      tctx.fillText(jamCnt >= 5 ? "🚨 ŞOK DALGASI AKTİF" : "✅ AKIŞ DENGELİ", cx, cy + 30);
+      tctx.fillText(brakeTimer > 0 ? "⚠ 1 ARAÇ FREN YAPTI!" : jamCnt >= 4 ? "🚨 ŞOK DALGASI AKTİF" : "✅ AKIŞ DENGELİ", cx, cy + 30);
       tctx.textAlign = "left";
 
       for (let i = 0; i < TN; i++) {
         const ang = (tPos[i] / TL) * Math.PI * 2 - Math.PI / 2;
         const x = cx + Math.cos(ang) * R, y = cy + Math.sin(ang) * R;
         const kmh = tVel[i] * 3.6;
-        const col = tCalm[i] ? "#2563eb" : kmh < 34 ? "#e11d48" : kmh < 62 ? "#f59e0b" : "#10b981";
+        const col = tCalm[i] ? "#2563eb" : kmh < 38 ? "#e11d48" : kmh < 68 ? "#f59e0b" : "#10b981";
         tctx.save(); tctx.translate(x, y); tctx.rotate(ang + Math.PI / 2);
+        if (kmh < 38 || (i === 0 && brakeTimer > 0)) {
+          tctx.fillStyle = "rgba(225, 29, 72, 0.35)";
+          tctx.beginPath(); tctx.arc(0, 0, 14, 0, Math.PI * 2); tctx.fill();
+        }
         tctx.fillStyle = col; tctx.strokeStyle = "#fff"; tctx.lineWidth = 1.8;
         tctx.beginPath(); tctx.roundRect(-9, -5.5, 18, 11, 3.5); tctx.fill(); tctx.stroke();
         tctx.restore();

@@ -462,12 +462,12 @@ section { padding: 64px 0; }
 }
 
 .lab-tab {
-  padding: 10px 18px;
+  padding: 9px 14px;
   border-radius: 999px;
   border: 1.5px solid transparent;
   background: transparent;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--ink-2);
   transition: all 0.18s ease;
 }
@@ -493,8 +493,11 @@ section { padding: 64px 0; }
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 14px;
+  min-width: 0;
+  overflow: hidden;
 }
 
+.canvas-frame canvas,
 #live-cafe-canvas {
   width: 100%;
   height: auto;
