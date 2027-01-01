@@ -1,5 +1,5 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2027-01-01T09:26:41.236Z",
+  "syncedAt": "2027-01-01T09:27:18.514Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -22,7 +22,7 @@ window.__AKILLI_CHANNEL__ = {
       "title": "Görünmez Algoritmalar (Canlı Simülasyon & Röntgen)",
       "description": "Uçak bileti fiyatları, kredi notu, sosyal medya akışları ve günlük hayatımızı yöneten görünmez algoritmaları canlı simülasyonlar ve gerçek verilerle açığa çıkaran belgesel serisi — Akıllı Atölye.",
       "url": "https://www.youtube.com/playlist?list=PLG7XsFPQEIIE",
-      "itemCount": 3
+      "itemCount": 4
     },
     {
       "id": "PLYaOhiwqRdoc",
@@ -90,7 +90,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "4:32",
       "durationSec": 272,
       "isShort": false,
-      "views": 3,
+      "views": 4,
       "likes": 0
     },
     {
