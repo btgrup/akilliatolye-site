@@ -216,6 +216,7 @@
         <div class="lab-shell">
           <div class="lab-tabs" role="tablist">
             <button class="lab-tab active" data-tab="pane-cafe" role="tab">☕ 2D Kafe Simülatörü</button>
+            <button class="lab-tab" data-tab="pane-traffic" role="tab">🚗 Hayalet Trafik 2D</button>
             <button class="lab-tab" data-tab="pane-flight" role="tab">✈ Uçak Bileti Tuzağı</button>
             <button class="lab-tab" data-tab="pane-wealth" role="tab">📈 10 Yıl Servet Yarışı</button>
             <button class="lab-tab" data-tab="pane-credit" role="tab">💳 Kredi Notu %30 Testi</button>
@@ -269,6 +270,37 @@
 
                 <p id="sim-note" style="margin:0;font-size:0.86rem;color:var(--ink-2);font-weight:600;"></p>
                 <button class="btn btn-ghost" id="cafe-restart" type="button" style="width:100%;">↻ 200 Müşteriyi Yeniden Sal</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANE 1B: LIVE 2D PHANTOM TRAFFIC JAM PHYSICS SIMULATOR -->
+          <div class="lab-pane" id="pane-traffic">
+            <div class="cafe-layout">
+              <div class="canvas-frame">
+                <canvas id="live-traffic-canvas" width="760" height="420"></canvas>
+                <div class="canvas-legend">
+                  <span><i style="background:#10b981;"></i> Akıcı (75+ km/s)</span>
+                  <span><i style="background:#f59e0b;"></i> Yavaşlayan</span>
+                  <span><i style="background:#e11d48;"></i> Dur-Kalk Kilit</span>
+                  <span><i style="background:#2563eb;"></i> Dengeleyici / Otonom</span>
+                </div>
+              </div>
+              <div class="ctrl-panel">
+                <div class="ctrl-card">
+                  <div class="ctrl-label"><span>Dengeleyici / Otonom Sürücü Oranı</span><span class="mono-val" id="tr-calm-val">%0 (Tamamı İnsan)</span></div>
+                  <input type="range" id="tr-calm" min="0" max="30" step="5" value="0" aria-label="Dengeleyici sürücü oranı">
+                  <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);margin-top:4px;">
+                    <span>%0 (Kaotik)</span><span>%15 (MIT Eşiği)</span><span>%30 (Ultra Akıcı)</span>
+                  </div>
+                </div>
+                <div class="kpi-grid">
+                  <div class="kpi-mini"><small>Ortalama Hız</small><strong id="tr-speed" style="color:var(--emerald);">90 km/s</strong></div>
+                  <div class="kpi-mini"><small>Kilitlenen Araç</small><strong id="tr-jammed" style="color:var(--rose);">0 / 28</strong></div>
+                </div>
+                <p id="tr-note" style="margin:0;font-size:0.86rem;color:var(--ink-2);font-weight:600;">"Frene Bas" butonuna tıkla ve tek 1 sürücünün 2 saniyelik freniyle geriye yayılan Hayalet Trafik dalgasını canlı izle!</p>
+                <button class="btn btn-primary" id="tr-brake-btn" type="button" style="width:100%;">⚠ 1 Sürücü 2 Saniye Fren Yapsın!</button>
+                <button class="btn btn-ghost" id="tr-reset-btn" type="button" style="width:100%;">↻ Otoyolu Sıfırla</button>
               </div>
             </div>
           </div>

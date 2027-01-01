@@ -271,6 +271,111 @@
   }
 
   // =========================================================================
+  // 2B. LIVE 2D PHANTOM TRAFFIC JAM RING-ROAD PHYSICS SIMULATOR
+  // =========================================================================
+  const trCanvas = document.getElementById("live-traffic-canvas");
+  if (trCanvas) {
+    const tctx = trCanvas.getContext("2d");
+    const calmSlider = document.getElementById("tr-calm");
+    const calmOut = document.getElementById("tr-calm-val");
+    const trSpeed = document.getElementById("tr-speed");
+    const trJammed = document.getElementById("tr-jammed");
+    const trNote = document.getElementById("tr-note");
+    const brakeBtn = document.getElementById("tr-brake-btn");
+    const resetBtn = document.getElementById("tr-reset-btn");
+
+    const TN = 28;
+    const TL = 900;
+    let tPos = [];
+    let tVel = [];
+    let tCalm = [];
+    let brakeTimer = 0;
+
+    function initTraffic() {
+      const pct = Number(calmSlider.value);
+      calmOut.textContent = pct === 0 ? "%0 (Tamamı İnsan)" : `%${pct} Dengeleyici`;
+      const calmCount = Math.round((pct / 100) * TN);
+      const step = calmCount > 0 ? Math.max(1, Math.floor(TN / calmCount)) : 999;
+      tPos = Array.from({ length: TN }, (_, i) => (i / TN) * TL);
+      tVel = Array.from({ length: TN }, () => 24.5);
+      tCalm = Array.from({ length: TN }, (_, i) => calmCount > 0 && i % step === 0);
+      brakeTimer = 0;
+    }
+
+    calmSlider.addEventListener("input", initTraffic);
+    resetBtn.addEventListener("click", initTraffic);
+    brakeBtn.addEventListener("click", () => {
+      brakeTimer = 1.9;
+      trNote.textContent = "⚠ 1 araç 2 saniye frene bastı! Şok dalgasının geriye doğru yayılışını izle — sonra %15 Dengeleyici ile tekrar dene!";
+    });
+    initTraffic();
+
+    function stepTraffic() {
+      const dt = 0.045;
+      if (brakeTimer > 0) brakeTimer = Math.max(0, brakeTimer - dt);
+      const nextV = new Array(TN);
+      for (let i = 0; i < TN; i++) {
+        const lead = (i + 1) % TN;
+        let gap = tPos[lead] - tPos[i];
+        if (gap < 0) gap += TL;
+        gap = Math.max(7, gap - 10);
+        const safe = tCalm[i] ? 27 : 19;
+        const vOpt = 25.5 * (Math.tanh((gap - safe) / 10.5) + Math.tanh(safe / 10.5)) / (1 + Math.tanh(safe / 10.5));
+        let acc = tCalm[i]
+          ? 1.55 * (Math.min(21.5, vOpt) - tVel[i]) + 0.55 * (tVel[lead] - tVel[i])
+          : (vOpt < tVel[i] ? 2.75 : 1.05) * (vOpt - tVel[i]);
+        if (i === 0 && brakeTimer > 0) acc = -11.5;
+        nextV[i] = Math.max(1.2, Math.min(27, tVel[i] + acc * dt));
+      }
+      for (let i = 0; i < TN; i++) {
+        tVel[i] = nextV[i];
+        tPos[i] = (tPos[i] + tVel[i] * dt) % TL;
+      }
+
+      const avgKmh = Math.round((tVel.reduce((a, b) => a + b, 0) / TN) * 3.6);
+      const jamCnt = tVel.filter((v) => v * 3.6 < 34).length;
+      trSpeed.textContent = avgKmh + " km/s";
+      trSpeed.style.color = avgKmh < 55 ? "var(--rose)" : avgKmh < 74 ? "var(--amber)" : "var(--emerald)";
+      trJammed.textContent = `${jamCnt} / ${TN}`;
+
+      const W = trCanvas.width, H = trCanvas.height;
+      tctx.clearRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2, R = 160;
+      tctx.beginPath(); tctx.arc(cx, cy, R, 0, Math.PI * 2);
+      tctx.strokeStyle = "#cbd5e1"; tctx.lineWidth = 48; tctx.stroke();
+      tctx.beginPath(); tctx.arc(cx, cy, R, 0, Math.PI * 2);
+      tctx.strokeStyle = "#334155"; tctx.lineWidth = 38; tctx.stroke();
+      tctx.beginPath(); tctx.arc(cx, cy, R, 0, Math.PI * 2);
+      tctx.strokeStyle = "rgba(255,255,255,0.4)"; tctx.lineWidth = 2; tctx.setLineDash([12, 10]); tctx.stroke(); tctx.setLineDash([]);
+
+      tctx.fillStyle = "#ffffff";
+      tctx.beginPath(); tctx.arc(cx, cy, 94, 0, Math.PI * 2); tctx.fill();
+      tctx.strokeStyle = jamCnt >= 5 ? "#fda4af" : "#bfdbfe"; tctx.lineWidth = 2.5; tctx.stroke();
+      tctx.textAlign = "center";
+      tctx.fillStyle = avgKmh < 55 ? "#e11d48" : "#059669";
+      tctx.font = "800 34px 'JetBrains Mono', monospace";
+      tctx.fillText(avgKmh + " km/s", cx, cy + 6);
+      tctx.fillStyle = "#64748b";
+      tctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
+      tctx.fillText(jamCnt >= 5 ? "🚨 ŞOK DALGASI AKTİF" : "✅ AKIŞ DENGELİ", cx, cy + 30);
+      tctx.textAlign = "left";
+
+      for (let i = 0; i < TN; i++) {
+        const ang = (tPos[i] / TL) * Math.PI * 2 - Math.PI / 2;
+        const x = cx + Math.cos(ang) * R, y = cy + Math.sin(ang) * R;
+        const kmh = tVel[i] * 3.6;
+        const col = tCalm[i] ? "#2563eb" : kmh < 34 ? "#e11d48" : kmh < 62 ? "#f59e0b" : "#10b981";
+        tctx.save(); tctx.translate(x, y); tctx.rotate(ang + Math.PI / 2);
+        tctx.fillStyle = col; tctx.strokeStyle = "#fff"; tctx.lineWidth = 1.8;
+        tctx.beginPath(); tctx.roundRect(-9, -5.5, 18, 11, 3.5); tctx.fill(); tctx.stroke();
+        tctx.restore();
+      }
+      requestAnimationFrame(stepTraffic);
+    }
+    requestAnimationFrame(stepTraffic);
+  }
+
+  // =========================================================================
   // 3. FLIGHT TICKET 2-PASSENGER BUCKET TRAP CALCULATOR
   // =========================================================================
   const flPax = document.getElementById("fl-pax");
