@@ -1,5 +1,5 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2027-01-02T08:59:26.638Z",
+  "syncedAt": "2027-01-02T08:59:40.846Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -78,7 +78,7 @@ window.__AKILLI_CHANNEL__ = {
       "duration": "0:36",
       "durationSec": 36,
       "isShort": true,
-      "views": 45,
+      "views": 47,
       "likes": 0
     },
     {
