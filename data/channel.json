@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-02T08:17:15.381Z",
+  "syncedAt": "2027-01-02T08:17:53.828Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -7,7 +7,7 @@
     "url": "https://www.youtube.com/@akilliatolyetr",
     "subscribers": 8,
     "totalViews": 1148,
-    "publicVideoCount": 13
+    "publicVideoCount": 14
   },
   "playlists": [
     {
@@ -15,7 +15,7 @@
       "title": "Atölye Şehir (1.000 Sanal Vatandaşlı Dijital Şehir Deneyleri)",
       "description": "1.000 sanal vatandaşlı kendi dijital şehrimiz Atölye Şehir'de her bölümde yeni bir yasa veya teknoloji kuralı uygulayıp ekonomiyi, mutluluğu ve trafiği canlı simüle ettiğimiz özgün seri — Akıllı Atölye.",
       "url": "https://www.youtube.com/playlist?list=PLXsitsH4X7hI",
-      "itemCount": 0
+      "itemCount": 1
     },
     {
       "id": "PLX0WSaGeKSSE",
@@ -74,7 +74,20 @@
       "description": "1.000 sanal vatandaşlı kendi dijital şehrimizi kurduk: ATÖLYE ŞEHİR! İlk yasamızda maaşları hiç düşürmeden haftada 4 gün çalışma düzenine geçtik. 6 ayın sonunda şehi",
       "url": "https://www.youtube.com/watch?v=VX8dz1jGZOM",
       "thumbnail": "https://i.ytimg.com/vi/VX8dz1jGZOM/maxresdefault.jpg",
-      "publishedAt": "2027-01-02T08:15:03Z",
+      "publishedAt": "2027-01-02T08:17:37Z",
+      "duration": "2:27",
+      "durationSec": 147,
+      "isShort": false,
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "id": "-ydDs_GP9To",
+      "title": "1.000 Kişilik Dijital Şehirde 4 Gün Çalıştık: Ne Oldu? #shorts",
+      "description": "1.000 sanal vatandaşlı dijital şehrimiz Atölye Şehir'de maaşları düşürmeden haftada 4 gün çalışma yasasını test ettik! 6 ayda üretkenlik, esnaf cirosu ve mutluluk na",
+      "url": "https://www.youtube.com/watch?v=-ydDs_GP9To",
+      "thumbnail": "https://i.ytimg.com/vi/-ydDs_GP9To/hqdefault.jpg",
+      "publishedAt": "2027-01-02T08:17:19Z",
       "duration": "0:00",
       "durationSec": 0,
       "isShort": false,
