@@ -1,5 +1,5 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2027-01-02T09:03:31.140Z",
+  "syncedAt": "2027-01-02T09:04:10.879Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -15,7 +15,7 @@ window.__AKILLI_CHANNEL__ = {
       "title": "Atölye Şehir (1.000 Sanal Vatandaşlı Dijital Şehir Deneyleri)",
       "description": "1.000 sanal vatandaşlı kendi dijital şehrimiz Atölye Şehir'de her bölümde yeni bir yasa veya teknoloji kuralı uygulayıp ekonomiyi, mutluluğu ve trafiği canlı simüle ettiğimiz özgün seri — Akıllı Atölye.",
       "url": "https://www.youtube.com/playlist?list=PLXsitsH4X7hI",
-      "itemCount": 2
+      "itemCount": 3
     },
     {
       "id": "PLX0WSaGeKSSE",
