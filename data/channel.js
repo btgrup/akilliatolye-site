@@ -1,5 +1,5 @@
 window.__AKILLI_CHANNEL__ = {
-  "syncedAt": "2027-01-02T09:01:01.421Z",
+  "syncedAt": "2027-01-02T09:01:14.938Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -50,7 +50,7 @@ window.__AKILLI_CHANNEL__ = {
       "title": "30 Günde 30 Yapay Zeka Kısayolu (Ücretsiz YZ İpuçları)",
       "description": "Her gün 19:00'da sadece 40 saniyede öğrenebileceğin ücretsiz yapay zeka, Excel formülü, ATS uyumlu CV hazırlama, 2 dakikada sunum yapma, İngilizce PDF Türkçe sesli özet ve profesyonel prompt mühendisliği kısayolları. 30 günün sonunda yapay zekayı profesyonel gibi kullan — Akıllı Atölye.",
       "url": "https://www.youtube.com/playlist?list=PLOtqcDtFzXsc",
-      "itemCount": 18
+      "itemCount": 19
     },
     {
       "id": "PLaI74N2vW39g",
