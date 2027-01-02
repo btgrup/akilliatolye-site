@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-02T08:17:53.828Z",
+  "syncedAt": "2027-01-02T08:59:26.638Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
@@ -50,7 +50,7 @@
       "title": "30 Günde 30 Yapay Zeka Kısayolu (Ücretsiz YZ İpuçları)",
       "description": "Her gün 19:00'da sadece 40 saniyede öğrenebileceğin ücretsiz yapay zeka, Excel formülü, ATS uyumlu CV hazırlama, 2 dakikada sunum yapma, İngilizce PDF Türkçe sesli özet ve profesyonel prompt mühendisliği kısayolları. 30 günün sonunda yapay zekayı profesyonel gibi kullan — Akıllı Atölye.",
       "url": "https://www.youtube.com/playlist?list=PLOtqcDtFzXsc",
-      "itemCount": 10
+      "itemCount": 11
     },
     {
       "id": "PLaI74N2vW39g",
@@ -69,6 +69,19 @@
   ],
   "videos": [
     {
+      "id": "-ydDs_GP9To",
+      "title": "1.000 Kişilik Dijital Şehirde 4 Gün Çalıştık: Ne Oldu? #shorts",
+      "description": "1.000 sanal vatandaşlı dijital şehrimiz Atölye Şehir'de maaşları düşürmeden haftada 4 gün çalışma yasasını test ettik! 6 ayda üretkenlik, esnaf cirosu ve mutluluk na",
+      "url": "https://www.youtube.com/shorts/-ydDs_GP9To",
+      "thumbnail": "https://i.ytimg.com/vi/-ydDs_GP9To/maxresdefault.jpg",
+      "publishedAt": "2027-01-02T08:18:21Z",
+      "duration": "0:36",
+      "durationSec": 36,
+      "isShort": true,
+      "views": 45,
+      "likes": 0
+    },
+    {
       "id": "VX8dz1jGZOM",
       "title": "1.000 Vatandaşlı Şehirde Haftada 4 Gün Çalıştık: Ne Oldu?",
       "description": "1.000 sanal vatandaşlı kendi dijital şehrimizi kurduk: ATÖLYE ŞEHİR! İlk yasamızda maaşları hiç düşürmeden haftada 4 gün çalışma düzenine geçtik. 6 ayın sonunda şehi",
@@ -78,20 +91,7 @@
       "duration": "2:27",
       "durationSec": 147,
       "isShort": false,
-      "views": 0,
-      "likes": 0
-    },
-    {
-      "id": "-ydDs_GP9To",
-      "title": "1.000 Kişilik Dijital Şehirde 4 Gün Çalıştık: Ne Oldu? #shorts",
-      "description": "1.000 sanal vatandaşlı dijital şehrimiz Atölye Şehir'de maaşları düşürmeden haftada 4 gün çalışma yasasını test ettik! 6 ayda üretkenlik, esnaf cirosu ve mutluluk na",
-      "url": "https://www.youtube.com/watch?v=-ydDs_GP9To",
-      "thumbnail": "https://i.ytimg.com/vi/-ydDs_GP9To/hqdefault.jpg",
-      "publishedAt": "2027-01-02T08:17:19Z",
-      "duration": "0:00",
-      "durationSec": 0,
-      "isShort": false,
-      "views": 0,
+      "views": 1,
       "likes": 0
     },
     {
