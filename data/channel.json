@@ -1,15 +1,22 @@
 {
-  "syncedAt": "2027-01-01T10:40:50.341Z",
+  "syncedAt": "2027-01-02T08:17:15.381Z",
   "channel": {
     "id": "UC2PYtGom5Z7FDd5nQZT_nzw",
     "title": "Akıllı Atölye",
     "handle": "@akilliatolyetr",
     "url": "https://www.youtube.com/@akilliatolyetr",
     "subscribers": 8,
-    "totalViews": 842,
-    "publicVideoCount": 8
+    "totalViews": 1148,
+    "publicVideoCount": 13
   },
   "playlists": [
+    {
+      "id": "PLXsitsH4X7hI",
+      "title": "Atölye Şehir (1.000 Sanal Vatandaşlı Dijital Şehir Deneyleri)",
+      "description": "1.000 sanal vatandaşlı kendi dijital şehrimiz Atölye Şehir'de her bölümde yeni bir yasa veya teknoloji kuralı uygulayıp ekonomiyi, mutluluğu ve trafiği canlı simüle ettiğimiz özgün seri — Akıllı Atölye.",
+      "url": "https://www.youtube.com/playlist?list=PLXsitsH4X7hI",
+      "itemCount": 0
+    },
     {
       "id": "PLX0WSaGeKSSE",
       "title": "30 Günde 30 YZ Kısayolu",
@@ -62,6 +69,71 @@
   ],
   "videos": [
     {
+      "id": "VX8dz1jGZOM",
+      "title": "1.000 Vatandaşlı Şehirde Haftada 4 Gün Çalıştık: Ne Oldu?",
+      "description": "1.000 sanal vatandaşlı kendi dijital şehrimizi kurduk: ATÖLYE ŞEHİR! İlk yasamızda maaşları hiç düşürmeden haftada 4 gün çalışma düzenine geçtik. 6 ayın sonunda şehi",
+      "url": "https://www.youtube.com/watch?v=VX8dz1jGZOM",
+      "thumbnail": "https://i.ytimg.com/vi/VX8dz1jGZOM/maxresdefault.jpg",
+      "publishedAt": "2027-01-02T08:15:03Z",
+      "duration": "0:00",
+      "durationSec": 0,
+      "isShort": false,
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "id": "C8yZrce-mJA",
+      "title": "60 Saniyede ATS Uyumlu CV Hazırlama Promptu (Gün 3) #shorts",
+      "description": "Yapay zeka ile ATS uyumlu CV nasıl hazırlanır? İş başvurularından geri dönüş alamıyorsan bu ücretsiz promptla özgeçmişini ilana özel 60 saniyede optimize et! (30 Gün",
+      "url": "https://www.youtube.com/shorts/C8yZrce-mJA",
+      "thumbnail": "https://i.ytimg.com/vi/C8yZrce-mJA/maxresdefault.jpg",
+      "publishedAt": "2027-01-01T16:00:37Z",
+      "duration": "0:47",
+      "durationSec": 47,
+      "isShort": true,
+      "views": 89,
+      "likes": 0
+    },
+    {
+      "id": "VJdj9xbEXJQ",
+      "title": "200 Sanal Müşteriyi Kafemize Saldık: Fiyatı Artırınca Ne Oldu?",
+      "description": "Kendi kafeni açsan kahveyi ucuz yapıp dükkanı doldurmak mı daha çok kazandırır, yoksa %60 zam yapıp müşterinin üçte birini kaybetmek mi? 200 sanal müşteri ajanıyla 3",
+      "url": "https://www.youtube.com/watch?v=VJdj9xbEXJQ",
+      "thumbnail": "https://i.ytimg.com/vi/VJdj9xbEXJQ/maxresdefault.jpg",
+      "publishedAt": "2027-01-01T15:00:22Z",
+      "duration": "3:08",
+      "durationSec": 188,
+      "isShort": false,
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "id": "uYKUNAdpYWA",
+      "title": "Kaza Yok Çalışma Yok: 5 Km Trafiği Başlatan 2 Saniyelik Fren! #shorts",
+      "description": "Ortada kaza veya yol çalışması yokken trafik neden bir anda kilitleniyor? 2 saniyelik tek bir frenin geriye doğru nasıl şok dalgası yarattığını canlı 2D fizik motoru",
+      "url": "https://www.youtube.com/shorts/uYKUNAdpYWA",
+      "thumbnail": "https://i.ytimg.com/vi/uYKUNAdpYWA/maxresdefault.jpg",
+      "publishedAt": "2027-01-01T11:42:12Z",
+      "duration": "0:35",
+      "durationSec": 35,
+      "isShort": true,
+      "views": 171,
+      "likes": 0
+    },
+    {
+      "id": "cpQgS09vIzI",
+      "title": "100 Sanal Sürücüyü Tek Yola Saldık: Hayalet Trafik Nasıl Doğar?",
+      "description": "Ortada kaza yok, yol çalışması yok ama otoyolda 40 dakika dur-kalk beklediğin oldu mu? Japon fizikçilerin efsane dairesel otoyol (Phantom Traffic Jam) deneyini canlı",
+      "url": "https://www.youtube.com/watch?v=cpQgS09vIzI",
+      "thumbnail": "https://i.ytimg.com/vi/cpQgS09vIzI/maxresdefault.jpg",
+      "publishedAt": "2027-01-01T11:41:40Z",
+      "duration": "2:43",
+      "durationSec": 163,
+      "isShort": false,
+      "views": 3,
+      "likes": 0
+    },
+    {
       "id": "7fP101jptZY",
       "title": "Excel Formülü Ezberleme! Türkçe Yaz, Formülü Al (Gün 2) #shorts",
       "description": "Yapay zeka ile Türkçe Excel formülü yazdırma! DÜŞEYARA, ÇOKEĞERSAY, EĞER formüllerini ezberlemek zorunda değilsin; tablonu Türkçe tarif et, hatasız formülü 3 saniyed",
@@ -71,7 +143,7 @@
       "duration": "0:42",
       "durationSec": 42,
       "isShort": true,
-      "views": 64,
+      "views": 68,
       "likes": 0
     },
     {
@@ -84,7 +156,7 @@
       "duration": "3:39",
       "durationSec": 219,
       "isShort": false,
-      "views": 0,
+      "views": 4,
       "likes": 0
     },
     {
@@ -97,7 +169,7 @@
       "duration": "4:32",
       "durationSec": 272,
       "isShort": false,
-      "views": 4,
+      "views": 9,
       "likes": 0
     },
     {
@@ -110,7 +182,7 @@
       "duration": "0:37",
       "durationSec": 37,
       "isShort": true,
-      "views": 559,
+      "views": 572,
       "likes": 1
     },
     {
@@ -123,7 +195,7 @@
       "duration": "0:38",
       "durationSec": 38,
       "isShort": true,
-      "views": 55,
+      "views": 56,
       "likes": 0
     },
     {
@@ -162,7 +234,7 @@
       "duration": "4:20",
       "durationSec": 260,
       "isShort": false,
-      "views": 2,
+      "views": 4,
       "likes": 0
     }
   ]
